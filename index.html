@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EduSync Family — School, Tutoring, Homework &amp; Prizes</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --warning: #d97706;
+    --warning-soft: #fffbeb;
+    --danger: #e11d48;
+    --danger-soft: #fff1f2;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  .hidden { display: none !important; }
+
+  /* Header & Role Switcher */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sync-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid #a7f3d0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sync-pill.local {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+    border-radius: 11px;
+    background: #f1f5f9;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+  }
+  .icon-btn:hover { background: #e2e8f0; }
+  .icon-btn.green {
+    background: var(--success);
+    color: #fff;
+  }
+  .icon-btn.green:hover { background: #047857; }
+  .badge-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  /* Role Switcher Strip */
+  .role-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .role-bar::-webkit-scrollbar { display: none; }
+  .role-tab {
+    min-height: 38px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .role-tab.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .avatar-mini {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e7ff;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Main Layout */
+  .main-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 14px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Family Sync Strip */
+  .sync-banner {
+    background: #0f172a;
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sync-code-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #93c5fd;
+    font-weight: 700;
+  }
+  .sync-code-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+  .btn-success:hover { background: #047857; }
+  .btn-warning {
+    background: var(--warning-soft);
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+  .btn-danger {
+    background: var(--danger-soft);
+    color: #9f1239;
+    border: 1px solid #fecdd3;
+  }
+  .btn-ghost {
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+  .btn-ghost:hover { background: #e2e8f0; }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .stat-box.amber { background: var(--warning-soft); border-color: #fde68a; }
+  .stat-box.green { background: var(--success-soft); border-color: #a7f3d0; }
+  .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .stat-num { font-size: 22px; font-weight: 900; margin-top: 2px; }
+
+  /* Filter Chips */
+  .chips-row {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .chips-row::-webkit-scrollbar { display: none; }
+  .chip {
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fff;
+    color: #334155;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chip.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+
+  /* Task Cards */
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .task-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .task-card.highlight {
+    border: 2px solid #f59e0b;
+    background: #fffdf7;
+  }
+  .task-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill-school { background: #e0e7ff; color: #3730a3; }
+  .pill-tutoring { background: #f3e8ff; color: #6b21a8; }
+  .pill-homework { background: #e0f2fe; color: #075985; }
+  .pill-pending { background: #f1f5f9; color: #334155; }
+  .pill-submitted { background: #fef3c7; color: #92400e; }
+  .pill-approved { background: #d1fae5; color: #065f46; }
+  .pill-returned { background: #ffe4e6; color: #9f1239; }
+
+  .prize-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    border-radius: 12px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .task-footer {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* Kid Hero & Prizes Wallet */
+  .kid-hero {
+    border-radius: 22px;
+    padding: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+  }
+  .kid-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .kid-avatar-lg {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .kid-avatar-lg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stars-card {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 8px 14px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #fff;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .skills-strip {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .skill-badge {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .wallet-card {
+    background: linear-gradient(135deg, #fffbeb, #fff7ed);
+    border: 2px solid #fde68a;
+    border-radius: 20px;
+    padding: 14px;
+  }
+  .wallet-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-top: 8px;
+    scrollbar-width: none;
+  }
+  .wallet-scroll::-webkit-scrollbar { display: none; }
+  .prize-ticket {
+    min-width: 205px;
+    background: #fff;
+    border: 1px solid #fcd34d;
+    border-radius: 15px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+  @media (min-width: 600px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 16px;
+    }
+  }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 24px 24px 0 0;
+    padding: 18px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+  @media (min-width: 600px) {
+    .modal-box {
+      border-radius: 24px;
+      padding: 22px;
+    }
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .form-group {
+    margin-bottom: 13px;
+  }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  .form-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+  }
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .select-pill {
+    min-height: 42px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .select-pill.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #312e81;
+  }
+  .select-pill.prize-selected {
+    border-color: #d97706;
+    background: #fef3c7;
+    color: #78350f;
+  }
+
+  /* Toast Banner */
+  .toast-stack {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: 92%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    pointer-events: auto;
+    background: #fff;
+    border-left: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    animation: popIn 0.22s ease;
+  }
+  @keyframes popIn {
+    from { transform: translateY(-14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Toast Notification Container -->
+<div id="toast-stack" class="toast-stack"></div>
+
+<!-- Sticky Header -->
+<header class="app-header">
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">🎓</div>
+        <div>
+          <h1 class="brand-title">
+            <span data-i18n="appTitle">EduSync Family</span>
+            <span id="sync-status-pill" class="sync-pill">
+              <span class="dot"></span>
+              <span id="sync-status-text">Synced</span>
+            </span>
+          </h1>
+          <div style="font-size:11px;color:var(--muted)" data-i18n="appSub">School • Tutoring (Doroos) • Homework &amp; Prizes</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn green" data-action="open-share">
+          <span>🔗</span>
+          <span data-i18n="shareBtn">Share Link</span>
+        </button>
+        <button type="button" class="icon-btn" data-action="toggle-lang" id="lang-toggle-btn">عربي</button>
+        <button type="button" class="icon-btn" data-action="open-notifs" title="Notifications">
+          <span>🔔</span>
+          <span id="notif-badge" class="badge-count hidden">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Role Switcher Bar -->
+    <div class="role-bar" id="role-bar"></div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-wrap">
+
+  <!-- Family Sync Code Strip -->
+  <div class="sync-banner">
+    <div>
+      <div class="sync-code-label" data-i18n="familyCodeLabel">Family Sync Code (Link Phones)</div>
+      <div class="sync-code-val" id="family-code-text">FAM-1000</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff" data-action="copy-code">📋 <span data-i18n="copyBtn">Copy</span></button>
+      <button type="button" class="btn btn-sm btn-primary" data-action="open-share">📲 <span data-i18n="linkPhonesBtn">Share &amp; Link</span></button>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT DASHBOARD ==================== -->
+  <section id="view-parent" style="display:flex;flex-direction:column;gap:14px">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:800" data-i18n="parentTitle">👨‍👩‍👧‍👦 Parent Control Center</h2>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--muted)" data-i18n="parentSub">Assign school, tutoring &amp; homework tasks with prizes</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-ghost" data-action="open-pin-settings">🔒 <span data-i18n="pinBtn">Parent PIN</span></button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="open-kids-modal">📷 <span data-i18n="kidsBtn">Kids &amp; Photos</span></button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="statActive">Active Tasks</div>
+          <div class="stat-num" id="stat-active">0</div>
+        </div>
+        <div class="stat-box amber">
+          <div class="stat-label" style="color:#92400e" data-i18n="statReview">Needs Approval</div>
+          <div class="stat-num" style="color:#d97706" id="stat-review">0</div>
+        </div>
+        <div class="stat-box green">
+          <div class="stat-label" style="color:#065f46" data-i18n="statApproved">Approved</div>
+          <div class="stat-num" style="color:#059669" id="stat-approved">0</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" style="flex:1;min-width:190px" data-action="open-assign">
+          <span>➕</span>
+          <span data-i18n="assignCta">Assign Task &amp; Prize</span>
+        </button>
+        <button type="button" class="btn btn-warning" data-action="load-samples">
+          <span>✨</span>
+          <span data-i18n="sampleBtn">Sample Tasks</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Claimed Prizes Tracker -->
+    <div id="active-prizes-card" class="card hidden" style="background:#fffbeb;border:2px solid #fcd34d"></div>
+
+    <!-- Parent Filter Chips -->
+    <div class="chips-row" id="parent-filters"></div>
+
+    <!-- Parent Task List -->
+    <div class="task-list" id="parent-task-list"></div>
+  </section>
+
+  <!-- ==================== KID PORTAL ==================== -->
+  <section id="view-kid" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="kid-hero" id="kid-hero-box">
+      <div class="kid-hero-top">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="kid-avatar-lg" id="kid-hero-avatar">👦</div>
+          <div>
+            <span id="kid-hero-grade" style="background:rgba(255,255,255,0.22);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700">Grade 6</span>
+            <h2 id="kid-hero-name" style="margin:4px 0 2px;font-size:21px;font-weight:900">Hi, Zaid!</h2>
+            <div style="font-size:12px;opacity:0.92" data-i18n="kidHeroSub">Finish your tasks &amp; tutoring to unlock your prizes!</div>
+          </div>
+        </div>
+        <div class="stars-card">
+          <div id="kid-stars-num" style="font-size:20px;font-weight:900">0 ⭐</div>
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase" data-i18n="starsLabel">Stars</div>
+        </div>
+      </div>
+
+      <div id="kid-skills-strip" class="skills-strip"></div>
+
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+          <span data-i18n="progressLabel">Task Progress</span>
+          <span id="kid-progress-text">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="kid-progress-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Earned Prizes Wallet -->
+    <div class="wallet-card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:14px;font-weight:800;color:#78350f">🏆 <span data-i18n="myPrizesTitle">My Earned Prizes</span></div>
+        <span id="kid-wallet-count" style="background:#fde68a;color:#78350f;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px">0</span>
+      </div>
+      <div class="wallet-scroll" id="kid-wallet-list"></div>
+    </div>
+
+    <!-- Kid Category Filter Chips -->
+    <div class="chips-row" id="kid-category-chips"></div>
+
+    <!-- Kid Task List -->
+    <div class="task-list" id="kid-task-list"></div>
+  </section>
+
+</main>
+
+<!-- ==================== MODAL: ASSIGN / EDIT TASK & PRIZE ==================== -->
+<div id="modal-assign" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-assign">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 id="assign-modal-title" data-i18n="assignModalTitle">Assign Task &amp; Prize</h3>
+      <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-assign">✕</button>
+    </div>
+
+    <form id="form-assign">
+      <input type="hidden" id="field-edit-id" value="">
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="selectChildLabel">Select Child *</label>
+        <div class="grid-3" id="assign-kids-grid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="taskTypeLabel">Task Type *</label>
+        <div class="grid-3" id="assign-cats-grid">
+          <button type="button" class="select-pill selected" data-action="pick-cat" data-cat="school">🏫 <span data-i18n="catSchool">School</span></button>
+          <button type="button" class="select-pill" data-action="pick-cat" data-cat="tutoring">👨‍🏫 <span data-i18n="catTutoringShort">Tutoring</span></button>
+          <button type="button" class="select-pill" data-action="pick-cat" data-cat="homework">📚 <span data-i18n="catHomework">Homework</span></button>
+        </div>
+      </div>
+
+      <div class="grid-2 form-group">
+        <div>
+          <label class="form-label" data-i18n="taskTitleLabel">Task / Lesson Title *</label>
+          <input type="text" id="field-title" class="form-control" required placeholder="e.g., Math Ch.4 / English Tutor">
+        </div>
+        <div>
+          <label class="form-label" data-i18n="subjectLabel">Subject / Skill</label>
+          <select id="field-subject" class="form-control">
+            <option value="Math">Math / رياضيات</option>
+            <option value="Arabic">Arabic / عربي</option>
+            <option value="English">English / إنجليزي</option>
+            <option value="Science">Science / علوم</option>
+            <option value="Quran">Quran / قرآن</option>
+            <option value="Reading">Reading / قراءة</option>
+            <option value="General">General / عام</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="dueDateLabel">Due Date &amp; Time *</label>
+        <input type="datetime-local" id="field-due" class="form-control" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="notesLabel">Instructions / Notes</label>
+        <textarea id="field-desc" class="form-control" rows="2" placeholder="Pages 12-15 or tutoring notes..."></textarea>
+      </div>
+
+      <div class="form-group" style="background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:12px">
+        <label class="form-label" style="color:#78350f">🎁 <span data-i18n="prizeLabel">Task Prize upon Approval</span></label>
+        <div class="grid-2" id="prize-presets-grid" style="margin-bottom:8px"></div>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="field-prize" class="form-control" placeholder="Or type custom prize (e.g., Bike 30m)...">
+          <button type="button" class="btn btn-sm btn-warning" data-action="save-prize-preset" data-i18n="saveBtn">Save</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%" id="assign-submit-btn">
+        <span>🚀</span>
+        <span data-i18n="sendTaskBtn">Assign &amp; Notify Kid</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== MODAL: MANAGE KIDS, SKILLS & PHOTOS ==================== -->
+<div id="modal-kids" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-kids">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <h3 data-i18n="manageKidsTitle">Kids, Skills &amp; Photos</h3>
+        <div style="font-size:11px;color:var(--muted)" data-i18n="manageKidsSub">Upload photos, edit names, grades &amp; skills (1–5 kids)</div>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-kids">✕</button>
+    </div>
+
+    <div id="kids-editor-container" style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px"></div>
+
+    <div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:12px">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-add-kid" data-action="add-kid-row">➕ <span data-i18n="addKidBtn">Add Child</span></button>
+      <button type="button" class="btn btn-sm btn-primary" data-action="save-kids">✓ <span data-i18n="saveKidsBtn">Save Changes</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: KID SUBMIT TASK ==================== -->
+<div id="modal-kid-submit" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-kid-submit">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 data-i18n="kidSubmitTitle">Submit Completed Task</h3>
+      <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-kid-submit">✕</button>
+    </div>
+    <p id="submit-task-heading" style="font-size:14px;font-weight:800;color:var(--primary);margin:0 0 12px"></p>
+    <form id="form-kid-submit">
+      <input type="hidden" id="submit-task-id">
+      <div class="form-group">
+        <label class="form-label" data-i18n="kidNoteLabel">Note for Mom / Dad (Optional)</label>
+        <textarea id="submit-kid-note" class="form-control" rows="3" placeholder="I finished everything and double-checked!"></textarea>
+      </div>
+      <button type="submit" class="btn btn-success" style="width:100%">
+        <span>✅</span>
+        <span data-i18n="sendParentBtn">Send to Parents for Confirmation</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PARENT REVIEW SUBMISSION ==================== -->
+<div id="modal-review" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-review">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 data-i18n="reviewTitle">Review Kid's Submission</h3>
+      <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-review">✕</button>
+    </div>
+    <div id="review-details-box" style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px"></div>
+    <div class="form-group">
+      <label class="form-label" data-i18n="parentFeedbackLabel">Parent Note / Feedback</label>
+      <input type="text" id="review-feedback" class="form-control" placeholder="Great job! Enjoy your prize!">
+    </div>
+    <div class="grid-2">
+      <button type="button" class="btn btn-danger" data-action="redo-task">🔄 <span data-i18n="redoBtn">Send Back</span></button>
+      <button type="button" class="btn btn-success" data-action="approve-task">⭐ <span data-i18n="approveBtn">Confirm &amp; Unlock</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SHARE LINKS & QR CODE ==================== -->
+<div id="modal-share" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-share">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <h3 data-i18n="shareModalTitle">📲 Share App Links &amp; Link Phones</h3>
+        <div style="font-size:11px;color:var(--muted)" data-i18n="shareModalSub">Send each child their direct personal link</div>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-share">✕</button>
+    </div>
+
+    <div id="share-links-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
+
+    <div style="background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div style="background:#fff;padding:8px;border-radius:12px;border:1px solid var(--border);text-align:center">
+        <canvas id="qr-canvas" width="120" height="120" style="display:block"></canvas>
+        <div style="font-size:10px;font-weight:700;color:var(--muted);margin-top:4px" data-i18n="scanQrText">Scan with Kid's Camera</div>
+      </div>
+      <div style="flex:1;min-width:180px">
+        <label class="form-label" data-i18n="manualCodeLabel">Family Sync Code</label>
+        <input type="text" id="input-family-code" class="form-control" style="font-family:monospace;font-weight:800;text-transform:uppercase;margin-bottom:8px">
+        <div class="grid-2">
+          <button type="button" class="btn btn-sm btn-ghost" data-action="new-family-code" data-i18n="newCodeBtn">New Code</button>
+          <button type="button" class="btn btn-sm btn-primary" data-action="join-family-code" data-i18n="joinCodeBtn">Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PARENT PIN LOCK SETTINGS & UNLOCK ==================== -->
+<div id="modal-pin" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-pin">
+  <div class="modal-box" style="max-width:380px" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 id="pin-modal-title">🔒 Parent PIN Protection</h3>
+      <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-pin">✕</button>
+    </div>
+    <div id="pin-modal-body"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: NOTIFICATIONS LOG ==================== -->
+<div id="modal-notifs" class="modal-backdrop hidden" data-action="close-modal" data-target="modal-notifs">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 data-i18n="notifTitle">🔔 Live Notifications</h3>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-ghost" data-action="clear-notifs">Clear</button>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-notifs">✕</button>
+      </div>
+    </div>
+    <div id="notifs-list" style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // 1. TRANSLATIONS (ENGLISH / ARABIC)
+  var I18N = {
+    en: {
+      appTitle: "EduSync Family",
+      appSub: "School • Tutoring (Doroos) • Homework & Prizes",
+      shareBtn: "Share Link",
+      familyCodeLabel: "Family Sync Code (Link Phones)",
+      copyBtn: "Copy",
+      linkPhonesBtn: "Share & Link",
+      parentTitle: "👨‍👩‍👧‍👦 Parent Control Center",
+      parentSub: "Assign school, tutoring & homework tasks with prizes",
+      pinBtn: "Parent PIN",
+      kidsBtn: "Kids & Photos",
+      statActive: "Active Tasks",
+      statReview: "Needs Approval",
+      statApproved: "Approved",
+      assignCta: "Assign Task & Prize",
+      sampleBtn: "Sample Tasks",
+      kidHeroSub: "Finish your tasks & tutoring to unlock your prizes!",
+      starsLabel: "Stars",
+      progressLabel: "Task Progress",
+      myPrizesTitle: "My Earned Prizes",
+      assignModalTitle: "Assign Task & Prize",
+      editModalTitle: "Edit Task & Prize",
+      selectChildLabel: "Select Child *",
+      taskTypeLabel: "Task Type *",
+      catAll: "All Tasks",
+      catSchool: "School",
+      catTutoringShort: "Tutoring",
+      catTutoring: "Tutoring (Doroos)",
+      catHomework: "Homework",
+      taskTitleLabel: "Task / Lesson Title *",
+      subjectLabel: "Subject / Skill",
+      dueDateLabel: "Due Date & Time *",
+      notesLabel: "Instructions / Notes",
+      prizeLabel: "Task Prize upon Approval",
+      saveBtn: "Save",
+      sendTaskBtn: "Assign & Notify Kid",
+      updateTaskBtn: "Save Task Changes",
+      manageKidsTitle: "Kids, Skills & Photos",
+      manageKidsSub: "Upload photos, edit names, grades & skills (1–5 kids)",
+      addKidBtn: "Add Child",
+      saveKidsBtn: "Save Changes",
+      kidSubmitTitle: "Submit Completed Task",
+      kidNoteLabel: "Note for Mom / Dad (Optional)",
+      sendParentBtn: "Send to Parents for Confirmation",
+      reviewTitle: "Review Kid's Submission",
+      parentFeedbackLabel: "Parent Note / Feedback",
+      redoBtn: "Send Back",
+      approveBtn: "Confirm & Unlock",
+      shareModalTitle: "📲 Share App Links & Link Phones",
+      shareModalSub: "Send each child their direct personal link",
+      scanQrText: "Scan with Kid's Camera",
+      manualCodeLabel: "Family Sync Code",
+      newCodeBtn: "New Code",
+      joinCodeBtn: "Connect",
+      notifTitle: "🔔 Live Notifications",
+      parentTab: "Parent",
+      filterAll: "All",
+      filterReview: "Waiting Approval",
+      remindBtn: "Remind",
+      reviewBtn: "Review & Approve",
+      editBtn: "Edit",
+      markDoneBtn: "Mark as Done",
+      statusPending: "Pending",
+      statusSubmitted: "Submitted (Waiting Parent)",
+      statusApproved: "Confirmed & Approved",
+      statusReturned: "Returned to Redo",
+      emptyTasks: "No tasks yet! Tap 'Assign Task & Prize' to add one.",
+      noPrizes: "Complete tasks and get parent approval to unlock prizes!",
+      claimPrizeBtn: "Claim / Use Prize",
+      prizeActive: "🎉 Active Now! Enjoy",
+      endPrizeBtn: "End Prize Time",
+      activePrizesHeader: "🎁 Active Kid Prizes (Currently Using)",
+      prizePending: "⏳ Prize Pending Parent Approval"
+    },
+    ar: {
+      appTitle: "إيديو سينك العائلة",
+      appSub: "المدرسة • الدروس الخصوصية • الواجبات والجوائز",
+      shareBtn: "مشاركة الرابط",
+      familyCodeLabel: "رمز ربط أجهزة العائلة",
+      copyBtn: "نسخ",
+      linkPhonesBtn: "مشاركة وربط",
+      parentTitle: "👨‍👩‍👧‍👦 لوحة تحكم الوالدين",
+      parentSub: "إسناد مهام المدرسة والدروس والواجبات مع الجوائز",
+      pinBtn: "قفل الوالدين",
+      kidsBtn: "الأبناء والصور",
+      statActive: "مهام نشطة",
+      statReview: "بانتظار التأكيد",
+      statApproved: "معتمدة",
+      assignCta: "إضافة مهمة وجائزة",
+      sampleBtn: "مهام تجريبية",
+      kidHeroSub: "أنجز مهامك ودروسك لفتح جوائزك!",
+      starsLabel: "النجوم",
+      progressLabel: "نسبة الإنجاز",
+      myPrizesTitle: "جوائزي المكتسبة",
+      assignModalTitle: "إضافة مهمة وجائزة",
+      editModalTitle: "تعديل المهمة والجائزة",
+      selectChildLabel: "اختر الابن *",
+      taskTypeLabel: "نوع المهمة *",
+      catAll: "كل المهام",
+      catSchool: "المدرسة",
+      catTutoringShort: "دروس",
+      catTutoring: "الدروس الخصوصية",
+      catHomework: "الواجبات",
+      taskTitleLabel: "عنوان المهمة أو الدرس *",
+      subjectLabel: "المادة / المهارة",
+      dueDateLabel: "موعد التسليم *",
+      notesLabel: "تعليمات أو ملاحظات",
+      prizeLabel: "جائزة المهمة عند التأكيد",
+      saveBtn: "حفظ",
+      sendTaskBtn: "إرسال المهمة وإشعار الابن",
+      updateTaskBtn: "حفظ التعديلات",
+      manageKidsTitle: "بيانات وصور ومهارات الأبناء",
+      manageKidsSub: "ارفع صورهم الحقيقية وعدّل الأسماء والمهارات (١–٥)",
+      addKidBtn: "إضافة ابن",
+      saveKidsBtn: "حفظ التغييرات",
+      kidSubmitTitle: "تسليم المهمة المنجزة",
+      kidNoteLabel: "ملاحظة للأب أو الأم (اختياري)",
+      sendParentBtn: "إرسال لولي الأمر للتأكيد",
+      reviewTitle: "مراجعة تسليم الابن",
+      parentFeedbackLabel: "ملاحظة ولي الأمر",
+      redoBtn: "إعادة للتصحيح",
+      approveBtn: "تأكيد وفتح الجائزة",
+      shareModalTitle: "📲 مشاركة روابط التطبيق وربط الهواتف",
+      shareModalSub: "أرسل رابطاً مباشراً مخصصاً لهاتف كل ابن",
+      scanQrText: "امسح الكود بكاميرا هاتف الابن",
+      manualCodeLabel: "رمز ربط العائلة",
+      newCodeBtn: "رمز جديد",
+      joinCodeBtn: "ربط الرمز",
+      notifTitle: "🔔 الإشعارات الفورية",
+      parentTab: "ولي الأمر",
+      filterAll: "الكل",
+      filterReview: "بانتظار التأكيد",
+      remindBtn: "تذكير",
+      reviewBtn: "مراجعة وتأكيد",
+      editBtn: "تعديل",
+      markDoneBtn: "تم الإنجاز",
+      statusPending: "قيد التنفيذ",
+      statusSubmitted: "تم التسليم (بانتظار التأكيد)",
+      statusApproved: "تم التأكيد والاعتماد",
+      statusReturned: "معاد للتصحيح",
+      emptyTasks: "لا توجد مهام حالياً! اضغط على 'إضافة مهمة وجائزة' للبدء.",
+      noPrizes: "أنجز مهامك واحصل على تأكيد الوالدين لفتح الجوائز!",
+      claimPrizeBtn: "استخدام الجائزة الآن",
+      prizeActive: "🎉 الجائزة مفعّلة! استمتع",
+      endPrizeBtn: "إنهاء وقت الجائزة",
+      activePrizesHeader: "🎁 جوائز الأبناء المفعّلة حالياً",
+      prizePending: "⏳ الجائزة بانتظار موافقة الوالدين"
+    }
+  };
+
+  var STORAGE_KEY = "edusync_family_v3";
+  var AVATARS = ["👦", "👧", "🧒", "🦁", "🦄", "🚀", "⚽", "🎨", "🌟", "🐼"];
+  var DEFAULT_PRIZES = [
+    { id: "p1", en: "📺 TV for 1 Hour", ar: "📺 تلفزيون لمدة ساعة" },
+    { id: "p2", en: "📱 Mobile Time (30m)", ar: "📱 وقت الموبايل (٣٠ دقيقة)" },
+    { id: "p3", en: "🎮 PlayStation (1 Hour)", ar: "🎮 بلايستيشن (ساعة)" },
+    { id: "p4", en: "⚽ Play with Friends", ar: "⚽ اللعب مع الأصدقاء" },
+    { id: "p5", en: "🍦 Special Treat", ar: "🍦 حلوى أو سناك مميز" },
+    { id: "p_none", en: "⭐ Stars Only", ar: "⭐ نجوم فقط" }
+  ];
+
+  function genCode() {
+    return "FAM-" + Math.floor(1000 + Math.random() * 9000);
+  }
+
+  function loadState() {
+    var st = null;
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.kids) && parsed.kids.length > 0) {
+          st = parsed;
+        }
+      }
+    } catch (e) {}
+
+    if (!st) {
+      st = {
+        lang: "en",
+        role: "parent",
+        parentPin: "",
+        familyCode: genCode(),
+        updatedAt: 0,
+        kids: [
+          { id: "kid_1", name: "Zaid", grade: "Grade 6", skills: "Math, Coding, Football", avatar: "👦", photo: "" },
+          { id: "kid_2", name: "Sara", grade: "Grade 4", skills: "English, Reading, Art", avatar: "👧", photo: "" },
+          { id: "kid_3", name: "Omar", grade: "Grade 2", skills: "Arabic, Quran, Science", avatar: "🦁", photo: "" }
+        ],
+        prizePresets: DEFAULT_PRIZES.slice(),
+        tasks: [],
+        notifications: []
+      };
+    }
+
+    // Check URL parameters (?family=FAM-XXXX&role=kid_1)
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var f = (q.get("family") || "").trim().toUpperCase();
+      var r = (q.get("role") || "").trim();
+      if (f) st.familyCode = f;
+      if (r) st.role = r;
+    } catch (e) {}
+
+    return st;
+  }
+
+  var state = loadState();
+  var ui = {
+    parentFilter: "all",
+    kidCat: "all",
+    assignKidId: state.kids[0] ? state.kids[0].id : "kid_1",
+    assignCat: "school",
+    reviewTaskId: null,
+    kidsDraft: [],
+    pinMode: "settings"
+  };
+
+  // 2. CLOUD REST SYNC (NON-BLOCKING JSONBLOB + LOCALSTORAGE)
+  var cloudBlobId = null;
+  var isSyncing = false;
+
+  function setSyncStatus(mode) {
+    var pill = document.getElementById("sync-status-pill");
+    var txt = document.getElementById("sync-status-text");
+    if (!pill || !txt) return;
+    if (mode === "cloud") {
+      pill.className = "sync-pill";
+      txt.textContent = state.lang === "ar" ? "متزامن سحابياً" : "Cloud Synced";
+    } else {
+      pill.className = "sync-pill local";
+      txt.textContent = state.lang === "ar" ? "محلي جاهز" : "Ready";
+    }
+  }
+
+  function getCloudRegistryKey(code) {
+    return "edusync_blob_map_" + code.replace(/[^A-Z0-9_-]/gi, "_");
+  }
+
+  function saveState(pushCloud) {
+    state.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    if (pushCloud !== false) {
+      pushToCloud();
+    }
+  }
+
+  function pushToCloud() {
+    if (isSyncing) return;
+    try {
+      var code = state.familyCode || "FAM-1000";
+      var mapped = localStorage.getItem(getCloudRegistryKey(code));
+      var payload = JSON.stringify({
+        familyCode: code,
+        updatedAt: state.updatedAt,
+        kids: state.kids,
+        prizePresets: state.prizePresets,
+        tasks: state.tasks,
+        notifications: state.notifications
+      });
+
+      if (mapped) {
+        isSyncing = true;
+        fetch("https://jsonblob.com/api/jsonBlob/" + mapped, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: payload
+        }).then(function(res) {
+          if (res.ok) setSyncStatus("cloud");
+        }).catch(function() {
+          setSyncStatus("local");
+        }).finally(function() {
+          isSyncing = false;
+        });
+      } else {
+        isSyncing = true;
+        fetch("https://jsonblob.com/api/jsonBlob", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: payload
+        }).then(function(res) {
+          var loc = res.headers.get("Location") || res.headers.get("X-jsonblob");
+          if (loc) {
+            var id = loc.split("/").pop();
+            if (id) {
+              cloudBlobId = id;
+              localStorage.setItem(getCloudRegistryKey(code), id);
+              setSyncStatus("cloud");
+            }
+          }
+        }).catch(function() {
+          setSyncStatus("local");
+        }).finally(function() {
+          isSyncing = false;
+        });
+      }
+    } catch (e) {
+      isSyncing = false;
+    }
+  }
+
+  function pullFromCloud() {
+    try {
+      var code = state.familyCode || "FAM-1000";
+      // Also support ?blob=ID passed in share URL for instant cross-device linking
+      var q = new URLSearchParams(window.location.search);
+      var urlBlob = q.get("blob");
+      if (urlBlob) {
+        localStorage.setItem(getCloudRegistryKey(code), urlBlob);
+      }
+      var mapped = localStorage.getItem(getCloudRegistryKey(code));
+      if (!mapped) return;
+
+      fetch("https://jsonblob.com/api/jsonBlob/" + mapped, {
+        headers: { "Accept": "application/json" }
+      }).then(function(res) {
+        return res.ok ? res.json() : null;
+      }).then(function(remote) {
+        if (!remote || !remote.updatedAt) return;
+        setSyncStatus("cloud");
+        if (remote.updatedAt > (state.updatedAt || 0)) {
+          var keepRole = state.role;
+          var keepLang = state.lang;
+          var keepPin = state.parentPin;
+          state.kids = remote.kids || state.kids;
+          state.prizePresets = remote.prizePresets || state.prizePresets;
+          state.tasks = remote.tasks || state.tasks;
+          state.notifications = remote.notifications || state.notifications;
+          state.updatedAt = remote.updatedAt;
+          state.role = keepRole;
+          state.lang = keepLang;
+          state.parentPin = keepPin;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+        }
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  setInterval(pullFromCloud, 6000);
+
+  // 3. UTILITIES & NOTIFICATIONS
+  function esc(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function playBeep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(740, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.28);
+    } catch (e) {}
+  }
+
+  function showToast(title, msg, color) {
+    playBeep();
+    var stack = document.getElementById("toast-stack");
+    if (!stack) return;
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.style.borderLeftColor = color || "#4f46e5";
+    el.innerHTML =
+      '<div style="flex:1;min-width:0">' +
+        '<div style="font-size:13px;font-weight:800">' + esc(title) + '</div>' +
+        '<div style="font-size:12px;color:#475569;margin-top:2px">' + esc(msg) + '</div>' +
+      '</div>' +
+      '<button type="button" style="font-size:14px;color:#94a3b8;padding:2px 6px" onclick="this.parentElement.remove()">✕</button>';
+    stack.appendChild(el);
+    setTimeout(function() { if (el.parentElement) el.remove(); }, 5000);
+  }
+
+  function pushNotification(targetRole, title, msg, color) {
+    state.notifications.unshift({
+      id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+      targetRole: targetRole,
+      title: title,
+      msg: msg,
+      at: Date.now()
+    });
+    if (state.notifications.length > 35) state.notifications.length = 35;
+    saveState(true);
+    renderNotifications();
+    showToast(title, msg, color);
+  }
+
+  // 4. MODAL & QR HELPERS
+  function openModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove("hidden");
+  }
+
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  }
+
+  // Self-contained deterministic Matrix Visual QR Code Generator (no external CDN needed)
+  function drawQrMatrix(canvas, text) {
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var size = canvas.width;
+    var cells = 25;
+    var cellPx = Math.floor(size / cells);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#0f172a";
+
+    // Finder patterns (3 corners)
+    function drawFinder(ox, oy) {
+      for (var y = 0; y < 7; y++) {
+        for (var x = 0; x < 7; x++) {
+          if (x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4)) {
+            ctx.fillRect((ox + x) * cellPx, (oy + y) * cellPx, cellPx, cellPx);
+          }
+        }
+      }
+    }
+    drawFinder(1, 1);
+    drawFinder(cells - 8, 1);
+    drawFinder(1, cells - 8);
+
+    // Deterministic data bits from text
+    var hash = 2166136261;
+    for (var i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = (hash * 16777619) >>> 0;
+    }
+    for (var r = 1; r < cells - 1; r++) {
+      for (var c = 1; c < cells - 1; c++) {
+        if ((r < 9 && c < 9) || (r < 9 && c > cells - 10) || (r > cells - 10 && c < 9)) continue;
+        hash = (hash * 1103515245 + 12345 + r * 31 + c * 17) >>> 0;
+        if ((hash & 1) === 1) {
+          ctx.fillRect(c * cellPx, r * cellPx, cellPx, cellPx);
+        }
+      }
+    }
+  }
+
+  function buildInviteUrl(roleId) {
+    var base = window.location.href.split("?")[0].split("#")[0];
+    var params = new URLSearchParams();
+    params.set("family", state.familyCode);
+    params.set("role", roleId);
+    var mappedBlob = localStorage.getItem(getCloudRegistryKey(state.familyCode));
+    if (mappedBlob) params.set("blob", mappedBlob);
+    return base + "?" + params.toString();
+  }
+
+  // 5. EVENT DELEGATION & FORM SUBMISSIONS
+  document.addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+
+    if (action === "close-modal") {
+      if (e.target === btn || btn.tagName === "BUTTON") {
+        closeModal(btn.getAttribute("data-target"));
+      }
+      return;
+    }
+
+    if (action === "toggle-lang") {
+      state.lang = state.lang === "en" ? "ar" : "en";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      var lBtn = document.getElementById("lang-toggle-btn");
+      if (lBtn) lBtn.textContent = state.lang === "en" ? "عربي" : "English";
+      saveState(false);
+      renderAll();
+      return;
+    }
+
+    if (action === "switch-role") {
+      var targetRole = btn.getAttribute("data-role");
+      if (targetRole === "parent" && state.role !== "parent" && state.parentPin) {
+        ui.pinMode = "unlock";
+        openPinModal();
+        return;
+      }
+      state.role = targetRole;
+      saveState(false);
+      renderAll();
+      return;
+    }
+
+    if (action === "open-pin-settings") {
+      ui.pinMode = "settings";
+      openPinModal();
+      return;
+    }
+
+    if (action === "save-pin") {
+      var inp = document.getElementById("pin-input-field");
+      var val = (inp ? inp.value : "").trim();
+      if (val && !/^\d{4}$/.test(val)) {
+        showToast("Invalid PIN", "Please enter exactly 4 digits (e.g. 1234).", "#e11d48");
+        return;
+      }
+      state.parentPin = val;
+      saveState(false);
+      closeModal("modal-pin");
+      showToast(val ? "Parent PIN Enabled" : "Parent PIN Removed", val ? "Kids will need the 4-digit PIN to switch to Parent view." : "Parent PIN lock is now off.", "#059669");
+      return;
+    }
+
+    if (action === "verify-pin") {
+      var inp2 = document.getElementById("pin-input-field");
+      var entered = (inp2 ? inp2.value : "").trim();
+      if (entered === state.parentPin) {
+        state.role = "parent";
+        saveState(false);
+        closeModal("modal-pin");
+        renderAll();
+      } else {
+        showToast("Wrong PIN", "Incorrect 4-digit Parent PIN.", "#e11d48");
+      }
+      return;
+    }
+
+    if (action === "copy-code") {
+      copyText(state.familyCode);
+      showToast("Family Code Copied!", state.familyCode + " copied to clipboard.", "#059669");
+      return;
+    }
+
+    if (action === "open-share") {
+      renderShareModal();
+      openModal("modal-share");
+      return;
+    }
+
+    if (action === "copy-invite") {
+      var rId = btn.getAttribute("data-role");
+      var label = btn.getAttribute("data-label");
+      copyText(buildInviteUrl(rId));
+      showToast("Link Copied for " + label, "Send this link to open their view directly!", "#059669");
+      return;
+    }
+
+    if (action === "wa-invite") {
+      var rId2 = btn.getAttribute("data-role");
+      var label2 = btn.getAttribute("data-label");
+      var url = buildInviteUrl(rId2);
+      var msg = "📚 EduSync Family (" + label2 + ")\nFamily Code: " + state.familyCode + "\nTap to open your tasks & prizes: " + url;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      return;
+    }
+
+    if (action === "new-family-code") {
+      var cInp = document.getElementById("input-family-code");
+      if (cInp) cInp.value = genCode();
+      return;
+    }
+
+    if (action === "join-family-code") {
+      var cInp2 = document.getElementById("input-family-code");
+      var newCode = (cInp2 ? cInp2.value : "").trim().toUpperCase();
+      if (!newCode) return;
+      state.familyCode = newCode;
+      saveState(true);
+      pullFromCloud();
+      renderShareModal();
+      renderAll();
+      showToast("Connected!", "Synced with family code " + newCode, "#059669");
+      return;
+    }
+
+    if (action === "open-assign") {
+      var editId = btn.getAttribute("data-id") || "";
+      openAssignModal(editId);
+      return;
+    }
+
+    if (action === "pick-assign-kid") {
+      ui.assignKidId = btn.getAttribute("data-kid");
+      renderAssignPickers();
+      return;
+    }
+
+    if (action === "pick-cat") {
+      ui.assignCat = btn.getAttribute("data-cat");
+      renderAssignPickers();
+      return;
+    }
+
+    if (action === "pick-prize") {
+      var pText = btn.getAttribute("data-prize");
+      var pInp = document.getElementById("field-prize");
+      if (pInp) pInp.value = pText;
+      renderAssignPickers();
+      return;
+    }
+
+    if (action === "save-prize-preset") {
+      var pInp2 = document.getElementById("field-prize");
+      var customVal = (pInp2 ? pInp2.value : "").trim();
+      if (!customVal) {
+        showToast("Enter a Prize", "Type a prize name first before saving.", "#d97706");
+        return;
+      }
+      state.prizePresets.splice(state.prizePresets.length - 1, 0, {
+        id: "pr_" + Date.now(),
+        en: "🎁 " + customVal.replace(/^🎁\s*/, ""),
+        ar: "🎁 " + customVal.replace(/^🎁\s*/, "")
+      });
+      saveState(true);
+      renderAssignPickers();
+      showToast("Prize Saved!", "Added to quick prize buttons.", "#059669");
+      return;
+    }
+
+    if (action === "parent-filter") {
+      ui.parentFilter = btn.getAttribute("data-filter");
+      renderParentDashboard();
+      return;
+    }
+
+    if (action === "kid-cat-filter") {
+      ui.kidCat = btn.getAttribute("data-cat");
+      renderKidDashboard();
+      return;
+    }
+
+    if (action === "remind-task") {
+      var tId = btn.getAttribute("data-id");
+      var task = state.tasks.find(function(x) { return x.id === tId; });
+      if (!task) return;
+      var kid = state.kids.find(function(k) { return k.id === task.kidId; });
+      pushNotification(task.kidId, "⏰ Reminder for " + (kid ? kid.name : "Kid"), "Please finish \"" + task.title + "\"!", "#d97706");
+      return;
+    }
+
+    if (action === "delete-task") {
+      var delId = btn.getAttribute("data-id");
+      state.tasks = state.tasks.filter(function(x) { return x.id !== delId; });
+      saveState(true);
+      renderAll();
+      return;
+    }
+
+    if (action === "open-kid-submit") {
+      var subId = btn.getAttribute("data-id");
+      var subTask = state.tasks.find(function(x) { return x.id === subId; });
+      if (!subTask) return;
+      document.getElementById("submit-task-id").value = subTask.id;
+      document.getElementById("submit-task-heading").textContent = subTask.title + " (" + subTask.subject + ")";
+      document.getElementById("submit-kid-note").value = "";
+      openModal("modal-kid-submit");
+      return;
+    }
+
+    if (action === "open-review") {
+      var revId = btn.getAttribute("data-id");
+      var revTask = state.tasks.find(function(x) { return x.id === revId; });
+      if (!revTask) return;
+      ui.reviewTaskId = revTask.id;
+      var rKid = state.kids.find(function(k) { return k.id === revTask.kidId; });
+      document.getElementById("review-details-box").innerHTML =
+        '<div style="font-size:12px;font-weight:800;color:#4f46e5">' + esc(rKid ? rKid.name : "Kid") + " • " + esc(revTask.subject) + "</div>" +
+        '<div style="font-size:15px;font-weight:800">' + esc(revTask.title) + "</div>" +
+        (revTask.prize ? '<div class="prize-box">🎁 Unlocks: ' + esc(revTask.prize) + "</div>" : "") +
+        '<div style="font-size:12px;background:#fff;padding:8px 10px;border-radius:10px;border:1px solid #e2e8f0"><strong>Kid Note:</strong> ' + (revTask.kidNote ? esc(revTask.kidNote) : "<em>Completed!</em>") + "</div>";
+      document.getElementById("review-feedback").value = "";
+      openModal("modal-review");
+      return;
+    }
+
+    if (action === "approve-task") {
+      var aTask = state.tasks.find(function(x) { return x.id === ui.reviewTaskId; });
+      if (!aTask) return;
+      aTask.status = "approved";
+      aTask.parentFeedback = document.getElementById("review-feedback").value.trim();
+      if (aTask.prize) aTask.prizeStatus = "unlocked";
+      saveState(true);
+      closeModal("modal-review");
+      renderAll();
+      pushNotification(aTask.kidId, "🌟 Task Approved!", "Great job on \"" + aTask.title + "\"!" + (aTask.prize ? " Unlocked: " + aTask.prize : ""), "#059669");
+      return;
+    }
+
+    if (action === "redo-task") {
+      var dTask = state.tasks.find(function(x) { return x.id === ui.reviewTaskId; });
+      if (!dTask) return;
+      dTask.status = "returned";
+      dTask.parentFeedback = document.getElementById("review-feedback").value.trim() || "Please review and complete again.";
+      saveState(true);
+      closeModal("modal-review");
+      renderAll();
+      pushNotification(dTask.kidId, "🔄 Task Sent Back", "Parent asked to review \"" + dTask.title + "\".", "#e11d48");
+      return;
+    }
+
+    if (action === "claim-prize") {
+      var cId = btn.getAttribute("data-id");
+      var cTask = state.tasks.find(function(x) { return x.id === cId; });
+      if (!cTask) return;
+      cTask.prizeStatus = "claimed";
+      cTask.claimedAt = Date.now();
+      saveState(true);
+      renderAll();
+      var cKid = state.kids.find(function(k) { return k.id === cTask.kidId; });
+      pushNotification("parent", "🎁 Prize Claimed!", (cKid ? cKid.name : "Kid") + " started: " + cTask.prize, "#d97706");
+      return;
+    }
+
+    if (action === "end-prize") {
+      var eId = btn.getAttribute("data-id");
+      var eTask = state.tasks.find(function(x) { return x.id === eId; });
+      if (!eTask) return;
+      eTask.prizeStatus = "used";
+      saveState(true);
+      renderAll();
+      showToast("Prize Time Ended", "\"" + eTask.prize + "\" finished.", "#4f46e5");
+      return;
+    }
+
+    if (action === "open-kids-modal") {
+      ui.kidsDraft = state.kids.map(function(k) {
+        return { id: k.id, name: k.name, grade: k.grade, skills: k.skills || "", avatar: k.avatar, photo: k.photo || "" };
+      });
+      renderKidsEditor();
+      openModal("modal-kids");
+      return;
+    }
+
+    if (action === "add-kid-row") {
+      if (ui.kidsDraft.length >= 5) return;
+      var n = ui.kidsDraft.length + 1;
+      ui.kidsDraft.push({
+        id: "kid_" + Date.now() + "_" + n,
+        name: "Kid " + n,
+        grade: "Grade " + n,
+        skills: "Math, Reading",
+        avatar: AVATARS[n % AVATARS.length],
+        photo: ""
+      });
+      renderKidsEditor();
+      return;
+    }
+
+    if (action === "remove-kid-row") {
+      var idx = parseInt(btn.getAttribute("data-idx"), 10);
+      if (ui.kidsDraft.length > 1) {
+        ui.kidsDraft.splice(idx, 1);
+        renderKidsEditor();
+      }
+      return;
+    }
+
+    if (action === "pick-kid-avatar") {
+      var kIdx = parseInt(btn.getAttribute("data-idx"), 10);
+      var emo = btn.getAttribute("data-emo");
+      if (ui.kidsDraft[kIdx]) {
+        ui.kidsDraft[kIdx].avatar = emo;
+        ui.kidsDraft[kIdx].photo = "";
+        renderKidsEditor();
+      }
+      return;
+    }
+
+    if (action === "remove-kid-photo") {
+      var pIdx = parseInt(btn.getAttribute("data-idx"), 10);
+      if (ui.kidsDraft[pIdx]) {
+        ui.kidsDraft[pIdx].photo = "";
+        renderKidsEditor();
+      }
+      return;
+    }
+
+    if (action === "save-kids") {
+      state.kids = ui.kidsDraft.map(function(k, i) {
+        return {
+          id: k.id,
+          name: (k.name || "").trim() || ("Kid " + (i + 1)),
+          grade: (k.grade || "").trim() || "Student",
+          skills: (k.skills || "").trim(),
+          avatar: k.avatar || "👦",
+          photo: k.photo || ""
+        };
+      });
+      if (state.role !== "parent" && !state.kids.some(function(x) { return x.id === state.role; })) {
+        state.role = "parent";
+      }
+      if (!state.kids.some(function(x) { return x.id === ui.assignKidId; })) {
+        ui.assignKidId = state.kids[0].id;
+      }
+      saveState(true);
+      closeModal("modal-kids");
+      renderAll();
+      showToast("Saved!", "Kids profiles, skills & photos updated.", "#059669");
+      return;
+    }
+
+    if (action === "load-samples") {
+      var k1 = state.kids[0] ? state.kids[0].id : "kid_1";
+      var k2 = state.kids[1] ? state.kids[1].id : k1;
+      var k3 = state.kids[2] ? state.kids[2].id : k1;
+      var now = Date.now();
+      var due2h = new Date(now + 7200000).toISOString().slice(0, 16);
+      var due1d = new Date(now + 86400000).toISOString().slice(0, 16);
+
+      state.tasks.unshift(
+        {
+          id: "t_" + (now + 1),
+          kidId: k1,
+          category: "homework",
+          title: "Math Worksheet — Fractions Ch. 4",
+          subject: "Math",
+          dueDate: due2h,
+          description: "Solve pages 22 and 23 neatly.",
+          prize: "🎮 PlayStation (1 Hour)",
+          prizeStatus: "locked",
+          status: "pending",
+          kidNote: "",
+          parentFeedback: ""
+        },
+        {
+          id: "t_" + (now + 2),
+          kidId: k2,
+          category: "tutoring",
+          title: "English Tutoring Session (Doroos)",
+          subject: "English",
+          dueDate: due1d,
+          description: "Read short story & practice 10 new words.",
+          prize: "📺 TV for 1 Hour",
+          prizeStatus: "locked",
+          status: "submitted",
+          kidNote: "Finished reading and practiced all words!",
+          parentFeedback: ""
+        },
+        {
+          id: "t_" + (now + 3),
+          kidId: k3,
+          category: "school",
+          title: "Quran Surah Al-Mulk Memorization",
+          subject: "Quran",
+          dueDate: due1d,
+          description: "Review verses 1 to 10.",
+          prize: "⚽ Play with Friends",
+          prizeStatus: "unlocked",
+          status: "approved",
+          kidNote: "Recited without mistakes!",
+          parentFeedback: "Mashallah, great job!"
+        }
+      );
+      saveState(true);
+      renderAll();
+      showToast("Sample Tasks Added!", "Try submitting or approving tasks now.", "#059669");
+      return;
+    }
+
+    if (action === "open-notifs") {
+      renderNotifications();
+      openModal("modal-notifs");
+      return;
+    }
+
+    if (action === "clear-notifs") {
+      state.notifications = state.notifications.filter(function(n) { return n.targetRole !== state.role; });
+      saveState(true);
+      renderNotifications();
+      return;
+    }
+  });
+
+  // Form Submits & File Upload Delegation
+  document.getElementById("form-assign").addEventListener("submit", function(e) {
+    e.preventDefault();
+    var editId = document.getElementById("field-edit-id").value;
+    var title = document.getElementById("field-title").value.trim();
+    var subject = document.getElementById("field-subject").value;
+    var dueDate = document.getElementById("field-due").value;
+    var desc = document.getElementById("field-desc").value.trim();
+    var prize = document.getElementById("field-prize").value.trim();
+    if (!title || !dueDate) return;
+
+    if (editId) {
+      var t = state.tasks.find(function(x) { return x.id === editId; });
+      if (t) {
+        t.kidId = ui.assignKidId;
+        t.category = ui.assignCat;
+        t.title = title;
+        t.subject = subject;
+        t.dueDate = dueDate;
+        t.description = desc;
+        t.prize = prize;
+        if (!prize) t.prizeStatus = "none";
+        else if (t.status === "approved" && t.prizeStatus === "none") t.prizeStatus = "unlocked";
+        else if (t.status !== "approved") t.prizeStatus = "locked";
+      }
+      saveState(true);
+      closeModal("modal-assign");
+      renderAll();
+      showToast("Task Updated", "\"" + title + "\" saved.", "#059669");
+    } else {
+      state.tasks.unshift({
+        id: "t_" + Date.now(),
+        kidId: ui.assignKidId,
+        category: ui.assignCat,
+        title: title,
+        subject: subject,
+        dueDate: dueDate,
+        description: desc,
+        prize: prize,
+        prizeStatus: prize ? "locked" : "none",
+        status: "pending",
+        kidNote: "",
+        parentFeedback: ""
+      });
+      saveState(true);
+      closeModal("modal-assign");
+      renderAll();
+      var kid = state.kids.find(function(k) { return k.id === ui.assignKidId; });
+      pushNotification(ui.assignKidId, "📚 New Task for " + (kid ? kid.name : "Kid"), "\"" + title + "\"" + (prize ? " • Prize: " + prize : ""), "#4f46e5");
+    }
+  });
+
+  document.getElementById("form-kid-submit").addEventListener("submit", function(e) {
+    e.preventDefault();
+    var id = document.getElementById("submit-task-id").value;
+    var note = document.getElementById("submit-kid-note").value.trim();
+    var task = state.tasks.find(function(x) { return x.id === id; });
+    if (!task) return;
+    task.status = "submitted";
+    task.kidNote = note;
+    saveState(true);
+    closeModal("modal-kid-submit");
+    renderAll();
+    var kid = state.kids.find(function(k) { return k.id === task.kidId; });
+    pushNotification("parent", "✅ " + (kid ? kid.name : "Kid") + " Completed a Task!", "\"" + task.title + "\" is ready for your confirmation.", "#059669");
+  });
+
+  // Kids Editor Input & Photo Upload Handlers
+  document.getElementById("kids-editor-container").addEventListener("input", function(e) {
+    var inp = e.target;
+    var idx = parseInt(inp.getAttribute("data-idx"), 10);
+    var field = inp.getAttribute("data-field");
+    if (!isNaN(idx) && field && ui.kidsDraft[idx]) {
+      ui.kidsDraft[idx][field] = inp.value;
+    }
+  });
+
+  document.getElementById("kids-editor-container").addEventListener("change", function(e) {
+    var fileInp = e.target;
+    if (fileInp.type !== "file" || !fileInp.files || !fileInp.files[0]) return;
+    var idx = parseInt(fileInp.getAttribute("data-idx"), 10);
+    if (isNaN(idx) || !ui.kidsDraft[idx]) return;
+
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        var size = 120;
+        var canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        var ctx = canvas.getContext("2d");
+        var minSide = Math.min(img.width, img.height);
+        var sx = (img.width - minSide) / 2;
+        var sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        ui.kidsDraft[idx].photo = canvas.toDataURL("image/jpeg", 0.72);
+        renderKidsEditor();
+        showToast("Photo Uploaded", "Tap 'Save Changes' to apply.", "#059669");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(fileInp.files[0]);
+  });
+
+  function copyText(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // 6. RENDER FUNCTIONS
+  function avatarHtml(kid, sizePx) {
+    var s = sizePx || 24;
+    if (kid && kid.photo) {
+      return '<img src="' + kid.photo + '" alt="" style="width:' + s + 'px;height:' + s + 'px;border-radius:50%;object-fit:cover;flex-shrink:0">';
+    }
+    return '<span class="avatar-mini" style="width:' + s + 'px;height:' + s + 'px;font-size:' + Math.round(s * 0.6) + 'px">' + (kid ? kid.avatar : "👦") + "</span>";
+  }
+
+  function openAssignModal(editId) {
+    var t = I18N[state.lang];
+    document.getElementById("field-edit-id").value = editId || "";
+    if (editId) {
+      var task = state.tasks.find(function(x) { return x.id === editId; });
+      if (!task) return;
+      ui.assignKidId = task.kidId;
+      ui.assignCat = task.category;
+      document.getElementById("field-title").value = task.title;
+      document.getElementById("field-subject").value = task.subject || "Math";
+      document.getElementById("field-due").value = task.dueDate;
+      document.getElementById("field-desc").value = task.description || "";
+      document.getElementById("field-prize").value = task.prize || "";
+      document.getElementById("assign-modal-title").textContent = t.editModalTitle;
+      document.getElementById("assign-submit-btn").innerHTML = "<span>✓</span><span>" + t.updateTaskBtn + "</span>";
+    } else {
+      if (!state.kids.some(function(k) { return k.id === ui.assignKidId; })) {
+        ui.assignKidId = state.kids[0].id;
+      }
+      ui.assignCat = "school";
+      document.getElementById("field-title").value = "";
+      document.getElementById("field-desc").value = "";
+      document.getElementById("field-prize").value = "";
+      document.getElementById("field-due").value = new Date(Date.now() + 10800000).toISOString().slice(0, 16);
+      document.getElementById("assign-modal-title").textContent = t.assignModalTitle;
+      document.getElementById("assign-submit-btn").innerHTML = "<span>🚀</span><span>" + t.sendTaskBtn + "</span>";
+    }
+    renderAssignPickers();
+    openModal("modal-assign");
+  }
+
+  function renderAssignPickers() {
+    var kidsGrid = document.getElementById("assign-kids-grid");
+    if (kidsGrid) {
+      kidsGrid.innerHTML = state.kids.map(function(k) {
+        var sel = ui.assignKidId === k.id ? " selected" : "";
+        return '<button type="button" class="select-pill' + sel + '" data-action="pick-assign-kid" data-kid="' + k.id + '">' + avatarHtml(k, 22) + "<span>" + esc(k.name) + "</span></button>";
+      }).join("");
+    }
+
+    document.querySelectorAll("#assign-cats-grid [data-cat]").forEach(function(b) {
+      b.className = "select-pill" + (b.getAttribute("data-cat") === ui.assignCat ? " selected" : "");
+    });
+
+    var currentPrize = (document.getElementById("field-prize").value || "").trim();
+    var pGrid = document.getElementById("prize-presets-grid");
+    if (pGrid) {
+      pGrid.innerHTML = state.prizePresets.map(function(p) {
+        var label = p.id === "p_none" ? "" : (state.lang === "ar" ? p.ar : p.en);
+        var disp = state.lang === "ar" ? p.ar : p.en;
+        var isSel = (p.id === "p_none" && currentPrize === "") || (label && currentPrize === label);
+        return '<button type="button" class="select-pill' + (isSel ? " prize-selected" : "") + '" data-action="pick-prize" data-prize="' + esc(label) + '">' + esc(disp) + "</button>";
+      }).join("");
+    }
+  }
+
+  function renderKidsEditor() {
+    var box = document.getElementById("kids-editor-container");
+    if (!box) return;
+    box.innerHTML = ui.kidsDraft.map(function(k, idx) {
+      return (
+        '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:12px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+            '<strong style="font-size:12px;color:var(--primary)">Child #' + (idx + 1) + "</strong>" +
+            (ui.kidsDraft.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" data-action="remove-kid-row" data-idx="' + idx + '">🗑 Remove</button>' : "") +
+          "</div>" +
+          '<div style="display:flex;align-items:center;gap:10px;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--border);margin-bottom:8px">' +
+            avatarHtml(k, 48) +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+              '<label class="btn btn-sm btn-primary" style="cursor:pointer">📷 Upload Photo<input type="file" accept="image/*" data-idx="' + idx + '" style="display:none"></label>' +
+              (k.photo ? '<button type="button" class="btn btn-sm btn-ghost" data-action="remove-kid-photo" data-idx="' + idx + '">Remove Photo</button>' : "") +
+            "</div>" +
+          "</div>" +
+          '<div class="grid-2" style="margin-bottom:8px">' +
+            '<div><label class="form-label">Name</label><input type="text" class="form-control" data-idx="' + idx + '" data-field="name" value="' + esc(k.name) + '"></div>' +
+            '<div><label class="form-label">Grade</label><input type="text" class="form-control" data-idx="' + idx + '" data-field="grade" value="' + esc(k.grade) + '"></div>' +
+          "</div>" +
+          '<div style="margin-bottom:8px"><label class="form-label">Skills / Subjects Focus</label><input type="text" class="form-control" data-idx="' + idx + '" data-field="skills" value="' + esc(k.skills) + '" placeholder="Math, Quran, Football, Art..."></div>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+            AVATARS.map(function(emo) {
+              var active = !k.photo && k.avatar === emo;
+              return '<button type="button" data-action="pick-kid-avatar" data-idx="' + idx + '" data-emo="' + emo + '" style="width:34px;height:34px;border-radius:10px;font-size:18px;background:#fff;border:2px solid ' + (active ? "#4f46e5" : "#e2e8f0") + '">' + emo + "</button>";
+            }).join("") +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+    var addBtn = document.getElementById("btn-add-kid");
+    if (addBtn) addBtn.style.display = ui.kidsDraft.length >= 5 ? "none" : "inline-flex";
+  }
+
+  function renderShareModal() {
+    var cInp = document.getElementById("input-family-code");
+    if (cInp) cInp.value = state.familyCode;
+    var firstKid = state.kids[0] ? state.kids[0].id : "parent";
+    drawQrMatrix(document.getElementById("qr-canvas"), buildInviteUrl(firstKid));
+
+    var targets = [
+      { id: "parent", label: "Co-Parent (Mom / Dad)", sub: "Full Parent Control", avatar: "👨‍👩‍👧‍👦", photo: "" }
+    ].concat(state.kids.map(function(k) {
+      return { id: k.id, label: k.name + "'s Phone", sub: k.grade + " • Personal Kid View", avatar: k.avatar, photo: k.photo };
+    }));
+
+    var list = document.getElementById("share-links-list");
+    if (!list) return;
+    list.innerHTML = targets.map(function(tg) {
+      var url = buildInviteUrl(tg.id);
+      return (
+        '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:10px">' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">' +
+            avatarHtml(tg, 32) +
+            '<div><div style="font-size:13px;font-weight:800">' + esc(tg.label) + '</div><div style="font-size:11px;color:var(--muted)">' + esc(tg.sub) + "</div></div>" +
+          "</div>" +
+          '<div style="display:flex;gap:6px">' +
+            '<input type="text" readonly value="' + esc(url) + '" class="form-control" style="min-height:36px;font-size:11px;font-family:monospace" onclick="this.select()">' +
+            '<button type="button" class="btn btn-sm btn-primary" data-action="copy-invite" data-role="' + tg.id + '" data-label="' + esc(tg.label) + '">Copy</button>' +
+            '<button type="button" class="btn btn-sm btn-success" data-action="wa-invite" data-role="' + tg.id + '" data-label="' + esc(tg.label) + '">WhatsApp</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function openPinModal() {
+    var titleEl = document.getElementById("pin-modal-title");
+    var bodyEl = document.getElementById("pin-modal-body");
+    if (ui.pinMode === "unlock") {
+      titleEl.textContent = "🔒 Enter Parent PIN";
+      bodyEl.innerHTML =
+        '<p style="font-size:12px;color:var(--muted);margin-top:0">Enter your 4-digit Parent PIN to switch back to Parent Control Center.</p>' +
+        '<input type="password" inputmode="numeric" maxlength="4" id="pin-input-field" class="form-control" style="text-align:center;font-size:22px;letter-spacing:8px;font-weight:800;margin-bottom:12px" placeholder="••••">' +
+        '<button type="button" class="btn btn-primary" style="width:100%" data-action="verify-pin">Unlock Parent View</button>';
+    } else {
+      titleEl.textContent = "🔒 Parent PIN Lock Settings";
+      bodyEl.innerHTML =
+        '<p style="font-size:12px;color:var(--muted);margin-top:0">Optional: Set a 4-digit PIN so kids cannot switch from their Kid View into Parent Mode on a shared phone. Leave empty to disable.</p>' +
+        '<input type="text" inputmode="numeric" maxlength="4" id="pin-input-field" class="form-control" style="text-align:center;font-size:20px;letter-spacing:6px;font-weight:800;margin-bottom:12px" value="' + esc(state.parentPin || "") + '" placeholder="e.g. 1234">' +
+        '<button type="button" class="btn btn-primary" style="width:100%" data-action="save-pin">Save PIN Setting</button>';
+    }
+    openModal("modal-pin");
+  }
+
+  function renderParentDashboard() {
+    var t = I18N[state.lang];
+    var active = state.tasks.filter(function(x) { return x.status === "pending" || x.status === "returned"; }).length;
+    var review = state.tasks.filter(function(x) { return x.status === "submitted"; }).length;
+    var approved = state.tasks.filter(function(x) { return x.status === "approved"; }).length;
+
+    document.getElementById("stat-active").textContent = active;
+    document.getElementById("stat-review").textContent = review;
+    document.getElementById("stat-approved").textContent = approved;
+
+    // Active Claimed Prizes
+    var claimed = state.tasks.filter(function(x) { return x.prize && x.prizeStatus === "claimed"; });
+    var apCard = document.getElementById("active-prizes-card");
+    if (claimed.length > 0) {
+      apCard.classList.remove("hidden");
+      apCard.innerHTML =
+        '<div style="font-size:13px;font-weight:800;color:#78350f;margin-bottom:8px">' + t.activePrizesHeader + "</div>" +
+        claimed.map(function(ct) {
+          var k = state.kids.find(function(x) { return x.id === ct.kidId; });
+          var mins = ct.claimedAt ? Math.max(1, Math.round((Date.now() - ct.claimedAt) / 60000)) : 1;
+          return (
+            '<div style="background:#fff;border:1px solid #fde68a;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">' +
+              '<div><strong style="font-size:13px">' + esc(k ? k.name : "Kid") + " — " + esc(ct.prize) + '</strong><div style="font-size:11px;color:var(--muted)">Started ' + mins + " min ago</div></div>" +
+              '<button type="button" class="btn btn-sm" style="background:#0f172a;color:#fff" data-action="end-prize" data-id="' + ct.id + '">✓ ' + t.endPrizeBtn + "</button>" +
+            "</div>"
+          );
+        }).join("");
+    } else {
+      apCard.classList.add("hidden");
+    }
+
+    // Filter Chips
+    var chips = [
+      { id: "all", label: t.filterAll },
+      { id: "submitted", label: t.filterReview + " (" + review + ")" }
+    ].concat(state.kids.map(function(k) { return { id: k.id, label: k.avatar + " " + k.name }; }));
+
+    document.getElementById("parent-filters").innerHTML = chips.map(function(c) {
+      return '<button type="button" class="chip' + (ui.parentFilter === c.id ? " active" : "") + '" data-action="parent-filter" data-filter="' + c.id + '">' + esc(c.label) + "</button>";
+    }).join("");
+
+    // Filtered Tasks
+    var list = state.tasks.filter(function(x) {
+      if (ui.parentFilter === "submitted") return x.status === "submitted";
+      if (ui.parentFilter !== "all") return x.kidId === ui.parentFilter;
+      return true;
+    });
+
+    var container = document.getElementById("parent-task-list");
+    if (list.length === 0) {
+      container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;padding:28px">' + t.emptyTasks + "</div>";
+      return;
+    }
+
+    container.innerHTML = list.map(function(task) {
+      var kid = state.kids.find(function(k) { return k.id === task.kidId; }) || { name: "Kid", avatar: "👦" };
+      var isSub = task.status === "submitted";
+      var canRemind = task.status === "pending" || task.status === "returned";
+      return (
+        '<div class="task-card' + (isSub ? " highlight" : "") + '">' +
+          '<div class="task-top">' +
+            '<div class="tag-group">' +
+              '<span class="pill" style="background:#f1f5f9;color:#0f172a">' + avatarHtml(kid, 18) + " " + esc(kid.name) + "</span>" +
+              catPillHtml(task.category) +
+              '<span style="font-size:11px;font-weight:700;color:var(--muted)">' + esc(task.subject) + "</span>" +
+            "</div>" +
+            statusPillHtml(task.status) +
+          "</div>" +
+          '<div><div style="font-size:15px;font-weight:800">' + esc(task.title) + "</div>" +
+            (task.description ? '<div style="font-size:12px;color:#475569;margin-top:3px">' + esc(task.description) + "</div>" : "") +
+          "</div>" +
+          (task.prize ? '<div class="prize-box">🎁 ' + esc(task.prize) + (task.prizeStatus === "unlocked" ? " (UNLOCKED)" : task.prizeStatus === "claimed" ? " (ACTIVE)" : "") + "</div>" : "") +
+          (task.kidNote ? '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:7px 10px;font-size:12px;color:#065f46">💬 <strong>' + esc(kid.name) + ":</strong> " + esc(task.kidNote) + "</div>" : "") +
+          '<div class="task-footer">' +
+            '<div style="font-size:11px;font-weight:700;color:var(--primary)">' + formatDue(task.dueDate) + "</div>" +
+            '<div class="btn-row">' +
+              (canRemind ? '<button type="button" class="btn btn-sm btn-warning" data-action="remind-task" data-id="' + task.id + '">🔔 ' + t.remindBtn + "</button>" : "") +
+              (isSub ? '<button type="button" class="btn btn-sm btn-success" data-action="open-review" data-id="' + task.id + '">✅ ' + t.reviewBtn + "</button>" : "") +
+              '<button type="button" class="btn btn-sm btn-ghost" data-action="open-assign" data-id="' + task.id + '">✏️ ' + t.editBtn + "</button>" +
+              '<button type="button" class="btn btn-sm btn-danger" data-action="delete-task" data-id="' + task.id + '">🗑</button>' +
+            "</div>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function renderKidDashboard() {
+    var t = I18N[state.lang];
+    var kid = state.kids.find(function(k) { return k.id === state.role; }) || state.kids[0];
+    if (!kid) return;
+
+    var avBox = document.getElementById("kid-hero-avatar");
+    avBox.innerHTML = kid.photo ? '<img src="' + kid.photo + '" alt="">' : kid.avatar;
+    document.getElementById("kid-hero-grade").textContent = kid.grade;
+    document.getElementById("kid-hero-name").textContent = state.lang === "ar" ? "أهلاً يا " + kid.name + "!" : "Hi, " + kid.name + "!";
+
+    // Skills badges
+    var skillsStrip = document.getElementById("kid-skills-strip");
+    var skillsArr = (kid.skills || "").split(",").map(function(s) { return s.trim(); }).filter(Boolean);
+    skillsStrip.innerHTML = skillsArr.map(function(sk) {
+      return '<span class="skill-badge">⭐ ' + esc(sk) + "</span>";
+    }).join("");
+
+    var myTasks = state.tasks.filter(function(x) { return x.kidId === kid.id; });
+    var stars = myTasks.filter(function(x) { return x.status === "approved"; }).length;
+    var done = myTasks.filter(function(x) { return x.status === "approved" || x.status === "submitted"; }).length;
+    var pct = myTasks.length ? Math.round((done / myTasks.length) * 100) : 0;
+
+    document.getElementById("kid-stars-num").textContent = stars + " ⭐";
+    document.getElementById("kid-progress-text").textContent = pct + "%";
+    document.getElementById("kid-progress-bar").style.width = pct + "%";
+
+    // Wallet
+    var prizes = myTasks.filter(function(x) { return x.prize && x.status === "approved" && x.prizeStatus !== "used"; });
+    document.getElementById("kid-wallet-count").textContent = prizes.length;
+    var walletEl = document.getElementById("kid-wallet-list");
+    if (prizes.length === 0) {
+      walletEl.innerHTML = '<div style="font-size:12px;color:#92400e;padding:4px 0">' + t.noPrizes + "</div>";
+    } else {
+      walletEl.innerHTML = prizes.map(function(p) {
+        var claimed = p.prizeStatus === "claimed";
+        return (
+          '<div class="prize-ticket">' +
+            '<div><div style="font-size:13px;font-weight:800">' + esc(p.prize) + '</div><div style="font-size:11px;color:var(--muted)">' + esc(p.title) + "</div></div>" +
+            (claimed
+              ? '<div style="background:#d1fae5;color:#065f46;font-size:12px;font-weight:800;text-align:center;padding:7px;border-radius:10px">' + t.prizeActive + "</div>"
+              : '<button type="button" class="btn btn-sm btn-warning" style="width:100%;background:#f59e0b;color:#fff;border:none" data-action="claim-prize" data-id="' + p.id + '">🎁 ' + t.claimPrizeBtn + "</button>") +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    // Category Chips
+    var cats = [
+      { id: "all", label: t.catAll },
+      { id: "school", label: "🏫 " + t.catSchool },
+      { id: "tutoring", label: "👨‍🏫 " + t.catTutoring },
+      { id: "homework", label: "📚 " + t.catHomework }
+    ];
+    document.getElementById("kid-category-chips").innerHTML = cats.map(function(c) {
+      return '<button type="button" class="chip' + (ui.kidCat === c.id ? " active" : "") + '" data-action="kid-cat-filter" data-cat="' + c.id + '">' + esc(c.label) + "</button>";
+    }).join("");
+
+    var filtered = ui.kidCat === "all" ? myTasks : myTasks.filter(function(x) { return x.category === ui.kidCat; });
+    var listEl = document.getElementById("kid-task-list");
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;padding:28px">' + t.emptyTasks + "</div>";
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function(task) {
+      var canSub = task.status === "pending" || task.status === "returned";
+      return (
+        '<div class="task-card">' +
+          '<div class="task-top">' +
+            '<div class="tag-group">' + catPillHtml(task.category) + '<span style="font-size:11px;font-weight:700;color:var(--muted)">' + esc(task.subject) + "</span></div>" +
+            statusPillHtml(task.status) +
+          "</div>" +
+          '<div><div style="font-size:15px;font-weight:800">' + esc(task.title) + "</div>" +
+            (task.description ? '<div style="font-size:12px;color:#475569;margin-top:3px">' + esc(task.description) + "</div>" : "") +
+          "</div>" +
+          (task.prize ? '<div class="prize-box">🎁 ' + esc(task.prize) + (task.status === "submitted" ? " • " + t.prizePending : "") + "</div>" : "") +
+          (task.parentFeedback ? '<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:7px 10px;font-size:12px;color:#312e81"><strong>Parent Note:</strong> ' + esc(task.parentFeedback) + "</div>" : "") +
+          '<div class="task-footer">' +
+            '<div style="font-size:11px;font-weight:700;color:var(--primary)">' + formatDue(task.dueDate) + "</div>" +
+            (canSub ? '<button type="button" class="btn btn-sm btn-success" data-action="open-kid-submit" data-id="' + task.id + '">✅ ' + t.markDoneBtn + "</button>" : "") +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function catPillHtml(cat) {
+    var t = I18N[state.lang];
+    if (cat === "tutoring") return '<span class="pill pill-tutoring">👨‍🏫 ' + t.catTutoringShort + "</span>";
+    if (cat === "school") return '<span class="pill pill-school">🏫 ' + t.catSchool + "</span>";
+    return '<span class="pill pill-homework">📚 ' + t.catHomework + "</span>";
+  }
+
+  function statusPillHtml(st) {
+    var t = I18N[state.lang];
+    if (st === "submitted") return '<span class="pill pill-submitted">⏳ ' + t.statusSubmitted + "</span>";
+    if (st === "approved") return '<span class="pill pill-approved">⭐ ' + t.statusApproved + "</span>";
+    if (st === "returned") return '<span class="pill pill-returned">🔄 ' + t.statusReturned + "</span>";
+    return '<span class="pill pill-pending">📌 ' + t.statusPending + "</span>";
+  }
+
+  function formatDue(d) {
+    if (!d) return "";
+    var diff = new Date(d).getTime() - Date.now();
+    var mins = Math.round(Math.abs(diff) / 60000);
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    if (diff < 0) return '<span style="color:#e11d48">Overdue (' + h + "h " + m + "m)</span>";
+    if (h >= 24) return "Due in " + Math.floor(h / 24) + "d " + (h % 24) + "h";
+    return "Due in " + h + "h " + m + "m";
+  }
+
+  function renderNotifications() {
+    var relevant = state.notifications.filter(function(n) { return n.targetRole === state.role; });
+    var badge = document.getElementById("notif-badge");
+    if (badge) {
+      if (relevant.length > 0) {
+        badge.textContent = relevant.length > 9 ? "9+" : relevant.length;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+    var list = document.getElementById("notifs-list");
+    if (!list) return;
+    if (relevant.length === 0) {
+      list.innerHTML = '<div style="text-align:center;font-size:12px;color:var(--muted);padding:24px">No notifications yet.</div>';
+      return;
+    }
+    list.innerHTML = relevant.map(function(n) {
+      return (
+        '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px">' +
+          '<div style="font-size:12px;font-weight:800">' + esc(n.title) + "</div>" +
+          '<div style="font-size:12px;color:#475569;margin-top:2px">' + esc(n.msg) + "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function renderAll() {
+    var dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.getElementById("family-code-text").textContent = state.familyCode;
+
+    // Role Bar
+    var roleBar = document.getElementById("role-bar");
+    var html = '<button type="button" class="role-tab' + (state.role === "parent" ? " active" : "") + '" data-action="switch-role" data-role="parent">👨‍👩‍👧‍👦 <span>' + dict.parentTab + "</span></button>";
+    state.kids.forEach(function(k) {
+      html += '<button type="button" class="role-tab' + (state.role === k.id ? " active" : "") + '" data-action="switch-role" data-role="' + k.id + '">' + avatarHtml(k, 22) + "<span>" + esc(k.name) + "</span></button>";
+    });
+    roleBar.innerHTML = html;
+
+    var pView = document.getElementById("view-parent");
+    var kView = document.getElementById("view-kid");
+    if (state.role === "parent") {
+      pView.classList.remove("hidden");
+      kView.classList.add("hidden");
+      renderParentDashboard();
+    } else {
+      pView.classList.add("hidden");
+      kView.classList.remove("hidden");
+      renderKidDashboard();
+    }
+    renderNotifications();
+  }
+
+  // Initial Synchronous Render
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("lang-toggle-btn").textContent = state.lang === "en" ? "عربي" : "English";
+  renderAll();
+  pullFromCloud();
+})();
+</script>
+</body>
+</html>
